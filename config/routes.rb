@@ -46,6 +46,7 @@ Rails.application.routes.draw do
   resources :stripe_connect, only: [:create] do
     collection do
       get :refresh
+      get :complete
     end
   end
 

@@ -8,7 +8,7 @@ RSpec.describe "Favorites", type: :system do
     sign_in user
   end
 
-  it "shows empty state when no favorites" do
+  it "shows empty state when no favorites", js: false do
     visit favorites_path
     expect(page).to have_content("No favorites yet")
   end
