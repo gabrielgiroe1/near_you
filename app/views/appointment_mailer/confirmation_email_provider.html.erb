@@ -5,9 +5,8 @@
   <p><strong>Client:</strong> <%= @user.name %></p>
   <p><strong>Date:</strong> <%= @appointment.start_time.strftime("%B %d, %Y") %></p>
   <p><strong>Time:</strong> <%= @appointment.start_time.strftime("%I:%M %p") %></p>
-  <p><strong>Duration:</strong> <%= @appointment.end_time - @appointment.start_time %> minutes</p>
+  <p><strong>Duration:</strong> <%=( @appointment.end_time - @appointment.start_time) /60 %> minutes</p>
 </div>
 <p>Please ensure you're available at the scheduled time.</p>
 <p>Best regards,<br>
   Team NearYou</p>
- 
