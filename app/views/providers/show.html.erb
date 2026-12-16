@@ -85,7 +85,7 @@
             </div>
           </div>
         </div>
-      <%# elsif @provider.stripe_status == "incomplete" || !@provider.can_accept_bookings? %>
+      <% elsif @provider.stripe_status == "incomplete" || !@provider.can_accept_bookings? %>
         <div class="bg-yellow-50 border border-yellow-200 rounded-lg p-4 mb-4">
           <div class="flex items-start">
             <div class="flex-shrink-0">
@@ -129,19 +129,19 @@
           </div>
         </div>
         <%# Please uncomment this line above wen you want to put in on production %>
-      <%# <% elsif @provider.stripe_status == "incomplete" %>
-        <%# <div class="text-yellow-600"> %>
-          <%# <ul> %>
-            <%# <%if @provider.requirements_due.present?%>
-            <%# <li>Your Stripe account is almost complete, please upload your business representative document.</li> %>
-            <%# <%end%>
-          <%# </ul> %>
-          <%# <%= button_to "Complete Stripe Setup",  %>
-                  <%# stripe_connect_index_path(provider_id: @provider.id), %>
-                  <%# method: :post,  %>
-                  <%# class: "mt-2 mb-2 bg-yellow-500 hover:bg-yellow-700 text-white font-bold py-2 px-4 rounded", %>
-                  <%# data: { turbo: false } %>
-        <%# </div> %>
+      <% elsif @provider.stripe_status == "incomplete" %>
+        <div class="text-yellow-600">
+          <ul>
+             <%if @provider.requirements_due.present?%>
+            <li>Your Stripe account is almost complete, please upload your business representative document.</li>
+            <%end%>
+          </ul>
+          <%= button_to "Complete Stripe Setup",
+                  stripe_connect_index_path(provider_id: @provider.id),
+                   method: :post,
+                  class: "mt-2 mb-2 bg-yellow-500 hover:bg-yellow-700 text-white font-bold py-2 px-4 rounded",
+                  data: { turbo: false } %>
+        </div>
       <% end %>
     </div>
   <% end %>
@@ -175,7 +175,7 @@
             </div>
             <div>
               <label for="appointment-date" class="block text-gray-700">Choose a Date:</label>
-              <input type="date" id="appointment-date" class="block w-full border-gray-300 rounded-md shadow-xs" 
+              <input type="date" id="appointment-date" class="block w-full border-gray-300 rounded-md shadow-xs"
               data-action="change->appointment-calendar#selectDate">
             </div>
             <div>
