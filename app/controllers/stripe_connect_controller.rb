@@ -91,7 +91,7 @@ class StripeConnectController < ApplicationController
     # Verify the user owns this provider
     unless current_user == @provider.user
       redirect_to root_path, alert: "Unauthorized access"
-      return
+      nil
     end
   end
 
@@ -134,7 +134,7 @@ class StripeConnectController < ApplicationController
     "charges_enabled=#{account.charges_enabled}, " \
     "payouts_enabled=#{account.payouts_enabled}, " \
     "currently_due=#{account.requirements.currently_due}"
-    )
+  )
 
     account
   end
