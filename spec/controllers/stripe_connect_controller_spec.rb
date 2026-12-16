@@ -39,7 +39,7 @@ RSpec.describe StripeConnectController, type: :request do
             collection_options: { fields: "eventually_due" },
             refresh_url: "http://www.example.com/stripe_connect/refresh?provider_id=#{provider.id}",
             return_url: "http://www.example.com/stripe_connect/complete?provider_id=#{provider.id}"
-            )
+          )
         )
 
         post "/stripe_connect", params: { provider_id: provider.id }
@@ -103,8 +103,8 @@ RSpec.describe StripeConnectController, type: :request do
             return_url: "https://myapp.com/stripe_connect/complete?provider_id=#{provider.id}"
           )
         ).and_return(
-        OpenStruct.new( url: "https://connect.stripe.com/setup/onboarding/123" )
-        )
+        OpenStruct.new(url: "https://connect.stripe.com/setup/onboarding/123")
+      )
         post "/stripe_connect", params: { provider_id: provider.id }
       end
     end
