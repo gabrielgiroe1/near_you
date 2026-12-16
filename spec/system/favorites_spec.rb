@@ -8,8 +8,14 @@ RSpec.describe "Favorites", type: :system do
     sign_in user
   end
 
-  it "shows empty state when no favorites" do
+  it "shows empty state when no favorites", js: false do
     visit favorites_path
+    puts "app_host: #{Capybara.app_host.inspect}"
+    puts "default_host: #{Capybara.default_host.inspect}"
+    puts "server_host: #{Capybara.server_host.inspect}"
+    puts "server_port: #{Capybara.server_port.inspect}"
+    puts "favorites_path: #{favorites_path.inspect}"
+    puts "current_url: #{page.current_url.inspect}"
     expect(page).to have_content("No favorites yet")
   end
 
