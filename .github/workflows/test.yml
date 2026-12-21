@@ -71,6 +71,11 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
 
+      - name: Install system dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libvips42
+
       - name: Set up Ruby
         uses: ruby/setup-ruby@v1
         with:
@@ -112,6 +117,11 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
 
+      - name: Install system dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libvips42
+
       - name: Set up Ruby
         uses: ruby/setup-ruby@v1
         with:
@@ -152,6 +162,11 @@ jobs:
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
+
+      - name: Install system dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libvips42
 
       - name: Set up Ruby
         uses: ruby/setup-ruby@v1
@@ -196,6 +211,11 @@ jobs:
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
+
+      - name: Install system dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libvips42
 
       - name: Set up Ruby
         uses: ruby/setup-ruby@v1
