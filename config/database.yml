@@ -120,16 +120,16 @@ production:
     <<: *default
     url: <%= ENV["DATABASE_URL"] || Rails.application.credentials.dig(:DATABASE_URL) %>
   queue:
-    <<: *primary_production
-    database: neondb_queue
+    <<: *default
+    url: <%= ENV["NEONDB_QUEUE"] || Rails.application.credentials.dig(:NEONDB_QUEUE) %>
     migrations_paths: db/queue_migrate
   cache:
-    <<: *primary_production
-    database: neondb_cache
+    <<: *default
+    url: <%= ENV["NEONDB_CACHE"] || Rails.application.credentials.dig(:NEONDB_CACHE) %>
     migrations_paths: db/cache_migrate
   cable:
-    <<: *primary_production
-    database: neondb_cable
+    <<: *default
+    url: <%= ENV["NEONDB_CABLE"] || Rails.application.credentials.dig(:NEONDB_CABLE) %>
     migrations_paths: db/cable_migrate
 
 # For free tier - you can also use a simpler approach with just one database connection
