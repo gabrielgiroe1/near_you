@@ -111,3 +111,5 @@ gem "view_component", "~> 4.24"
 gem "pagy", ">= 43.8.2"
 gem "postmark-rails", "~> 0.22.1"
 gem "ruby-vips", ">= 2.3"
+
+gem "dead_bro", ">= 0.3.5"
